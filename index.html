@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Заявка №853933 — кабинет покупателя</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">◆</span>
+        <span class="brand__name">Кабинет покупателя</span>
+      </div>
+      <div class="topbar__demo">
+        <label for="stateSelect">Демо-состояние:</label>
+        <select id="stateSelect" aria-label="Выбор демонстрационного состояния заявки">
+          <option value="processing">Обрабатывается (9 из 10)</option>
+          <option value="action">Нужно действие покупателя</option>
+          <option value="ready">Счёт готов к оплате</option>
+          <option value="paid">Оплачено, отгрузка</option>
+          <option value="completed">Завершена</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <!-- Шапка заявки -->
+    <section class="card order-head" aria-labelledby="orderTitle">
+      <div class="order-head__main">
+        <p class="eyebrow">Заявка</p>
+        <h1 id="orderTitle">№ <span id="orderNumber">—</span></h1>
+        <p class="order-head__meta">
+          <span id="orderDate"></span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="orderSummary"></span>
+        </p>
+      </div>
+      <div class="order-head__side">
+        <span id="statusBadge" class="badge">—</span>
+        <button id="downloadInvoice" class="btn btn--primary" type="button">
+          Скачать счёт PDF
+        </button>
+        <p class="hint" id="invoiceHint"></p>
+      </div>
+    </section>
+
+    <!-- Требуется действие -->
+    <section id="actionBanner" class="banner banner--action" hidden>
+      <div class="banner__icon" aria-hidden="true">!</div>
+      <div>
+        <strong id="actionTitle">Требуется ваше действие</strong>
+        <p id="actionText"></p>
+      </div>
+    </section>
+
+    <!-- Прогресс обработки -->
+    <section class="card" aria-labelledby="progressTitle">
+      <h2 id="progressTitle" class="section-title">Ход обработки заявки</h2>
+      <ol id="stepper" class="stepper" aria-label="Этапы обработки"></ol>
+      <p id="nextStep" class="next-step"></p>
+    </section>
+
+    <!-- Статус оплаты (отдельно от обработки) -->
+    <section class="card payment-card" aria-labelledby="paymentTitle">
+      <div class="payment-card__head">
+        <h2 id="paymentTitle" class="section-title">Оплата</h2>
+        <span id="paymentBadge" class="badge badge--muted">—</span>
+      </div>
+      <p id="paymentText" class="payment-card__text"></p>
+    </section>
+
+    <!-- Итог -->
+    <section class="card total-card" aria-labelledby="totalTitle">
+      <div class="total-card__row">
+        <div>
+          <h2 id="totalTitle" class="section-title">Итог по оценённым позициям</h2>
+          <p class="muted" id="totalBreakdown"></p>
+        </div>
+        <div class="total-card__sum">
+          <span id="totalSum">—</span>
+          <span class="total-card__currency">₽</span>
+        </div>
+      </div>
+      <p id="totalNote" class="notice notice--info"></p>
+    </section>
+
+    <!-- Товарные позиции -->
+    <section class="card" aria-labelledby="itemsTitle">
+      <div class="items-head">
+        <h2 id="itemsTitle" class="section-title">Товарные позиции</h2>
+        <div class="items-legend">
+          <span class="legend legend--matched">Подобрано</span>
+          <span class="legend legend--pending">Ожидает подбора</span>
+        </div>
+      </div>
+
+      <!-- Десктоп: таблица -->
+      <div class="table-wrap">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-num">№</th>
+              <th scope="col">Позиция заявки → предложение поставщика</th>
+              <th scope="col" class="col-qty">Кол-во</th>
+              <th scope="col" class="col-price">Цена, ₽</th>
+              <th scope="col" class="col-sum">Сумма, ₽</th>
+              <th scope="col" class="col-eta">Отгрузка</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Мобильная версия: карточки -->
+      <ul id="itemsMobile" class="items-mobile" aria-hidden="true"></ul>
+    </section>
+
+    <!-- Реквизиты -->
+    <section class="card" aria-labelledby="requisitesTitle">
+      <h2 id="requisitesTitle" class="section-title">Покупатель и плательщик</h2>
+      <dl id="requisites" class="requisites"></dl>
+      <p class="notice notice--warn" id="fictionalNote"></p>
+    </section>
+
+    <footer class="footnote">
+      <p>Все реквизиты и документы учебные. Счёт не предназначен для оплаты.</p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
